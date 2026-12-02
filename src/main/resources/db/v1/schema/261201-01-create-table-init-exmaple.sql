@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS users(
     CONSTRAINT `uk_users_email`     UNIQUE (`email`)                            ,
     CONSTRAINT `uk_users_nickname`  UNIQUE (`nickname`)
 );
+
 CREATE TABLE IF NOT EXISTS `posts`(
     `id`            BIGINT          PRIMARY KEY     AUTO_INCREMENT              ,
     `user_id`       BIGINT          NOT NULL                                    ,
@@ -31,31 +32,33 @@ CREATE TABLE IF NOT EXISTS `posts`(
     CONSTRAINT `fk_posts_user_id`
         FOREIGN KEY (`user_id`)     REFERENCES users (id)
 );
+
 CREATE TABLE IF NOT EXISTS `comments`(
-                                       `id`            BIGINT          PRIMARY KEY     AUTO_INCREMENT              ,
-                                       `post_id`       BIGINT          NOT NULL                                    ,
-                                       `user_id`       BIGINT          NOT NULL                                    ,
-                                       `content`       VARCHAR(100)    NOT NULL                                    ,
-                                       `created_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
-                                       `updated_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
-                                       `deleted_at`    DATETIME        NULL                                        ,
-                                       INDEX `idx_comments_post_id_created_at_id` (`post_id`, `created_at`, `id`)  ,
-                                       CONSTRAINT `fk_comments_post_id`
-                                           FOREIGN KEY (`post_id`)     REFERENCES posts (id)                       ,
-                                       CONSTRAINT `fk_comments_user_id`
-                                           FOREIGN KEY (`user_id`)     REFERENCES users (id)
+    `id`            BIGINT          PRIMARY KEY     AUTO_INCREMENT              ,
+    `post_id`       BIGINT          NOT NULL                                    ,
+    `user_id`       BIGINT          NOT NULL                                    ,
+    `content`       VARCHAR(100)    NOT NULL                                    ,
+    `created_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
+    `updated_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
+    `deleted_at`    DATETIME        NULL                                        ,
+    INDEX `idx_comments_post_id_created_at_id` (`post_id`, `created_at`, `id`)  ,
+    CONSTRAINT `fk_comments_post_id`
+        FOREIGN KEY (`post_id`)     REFERENCES posts (id)                       ,
+    CONSTRAINT `fk_comments_user_id`
+        FOREIGN KEY (`user_id`)     REFERENCES users (id)
 );
+
 CREATE TABLE IF NOT EXISTS `likes`(
-                                    `id`            BIGINT          PRIMARY KEY     AUTO_INCREMENT              ,
-                                    `post_id`       BIGINT          NOT NULL                                    ,
-                                    `user_id`       BIGINT          NOT NULL                                    ,
-                                    `is_liked`      BOOLEAN         NOT NULL        DEFAULT TRUE                ,
-                                    `created_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
-                                    `updated_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
-                                    `deleted_at`    DATETIME        NULL                                        ,
-                                    CONSTRAINT `uk_likes_post_id_user_id` UNIQUE (`post_id`, `user_id`)         ,
-                                    CONSTRAINT `fk_comments_post_id`
-                                        FOREIGN KEY (`post_id`)     REFERENCES posts (id)                       ,
-                                    CONSTRAINT `fk_comments_user_id`
-                                        FOREIGN KEY (`user_id`)     REFERENCES users (id)
+    `id`            BIGINT          PRIMARY KEY     AUTO_INCREMENT              ,
+    `post_id`       BIGINT          NOT NULL                                    ,
+    `user_id`       BIGINT          NOT NULL                                    ,
+    `is_liked`      BOOLEAN         NOT NULL        DEFAULT TRUE                ,
+    `created_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
+    `updated_at`    DATETIME        NOT NULL        DEFAULT CURRENT_TIMESTAMP   ,
+    `deleted_at`    DATETIME        NULL                                        ,
+    CONSTRAINT `uk_likes_post_id_user_id` UNIQUE (`post_id`, `user_id`)         ,
+    CONSTRAINT `fk_comments_post_id`
+        FOREIGN KEY (`post_id`)     REFERENCES posts (id)                       ,
+    CONSTRAINT `fk_comments_user_id`
+        FOREIGN KEY (`user_id`)     REFERENCES users (id)
 );
