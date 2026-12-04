@@ -10,5 +10,4 @@ import java.util.List;
 public interface PostMapper {
     // 삭제되지 않은 게시글 목록 조회
     List<Post> pagination(@Param("offset") int offset, @Param("limit") int limit);
-
 }
