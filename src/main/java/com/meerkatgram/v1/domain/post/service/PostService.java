@@ -36,10 +36,14 @@ public class PostService {
         // List.subList(fromIdx, toIndex) : 해당 리스트의 fromIdx 부터 toIndex 앞까지 잘라서 반환하는 메소드
         // > 만약 없는 인덱스를 전달해주면, 예외가 발생한다.
         // > 그래서 마지막 페이지 일 경우에는 subList()를 하지 않고, DB 조회 결과를 그대로 사용한다
-        return PostPaginationResponseDTO.from(hasNext ? pagination.subList(0, limit) : pagination, page, hasNext);
+        return PostPaginationResponseDTO.from(
+            hasNext ? pagination.subList(0, limit) : pagination,
+            page,
+            hasNext
+        );
     }
     
-    public PostDetailResponseDTO getDetail (Long id) {
+    public PostDetailResponseDTO getDetail(Long id) {
         // Optional<T> : 값이 있을 수도 있고 없을 수도 있는 상태를 명시적으로 표현하기위한 클래스
         //      > Optional<T>.orElseThrow() :
         //          결과가 Null 일 경우 실행할 처리를 작성하는 메소드
