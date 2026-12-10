@@ -14,3 +14,12 @@ public class Post {
     private LocalDateTime updated_at;
     private LocalDateTime deleted_at;
 }
+
+// 예제
+// {
+//     "id": 1,
+//     "author": {
+//     }
+//     "userId": 2,
+//     "nickname": 1
+//     }
