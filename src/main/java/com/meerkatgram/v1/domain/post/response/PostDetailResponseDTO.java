@@ -21,8 +21,8 @@ public record PostDetailResponseDTO(
             post.getContent(),
             post.getImage(),
             AuthorResponseDTO.from(post.getAuthor()),
-            post.getCreated_at(),
-            post.getUpdated_at(),
+            post.getCreatedAt(),
+            post.getUpdatedAt(),
             likeCount,
             liked
         );
